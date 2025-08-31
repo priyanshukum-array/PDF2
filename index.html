@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PDF² - The Future of PDFs</title>
+  <link rel="icon" type="image/png" href="PDF2.png">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(45deg, #0f172a, #1e1b4b, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      color: #f1f5f9;
+      text-align: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+    
+    h1 {
+      font-size: 3rem;
+      color: #38bdf8;
+      text-shadow: 0 0 20px #38bdf8;
+    }
+    
+    .tagline {
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .buzzwords {
+      font-size: 0.9rem;
+      color: #facc15;
+      margin-bottom: 2rem;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.02); }
+    }
+    
+    h2 {
+      color: #facc15;
+      margin-top: 1.5rem;
+      text-shadow: 0 0 10px #facc15;
+    }
+    
+    p {
+      max-width: 600px;
+      margin: 0.5rem auto;
+    }
+    
+    .upload-box {
+      margin: 2rem auto;
+      padding: 2rem;
+      border: 2px dashed #38bdf8;
+      border-radius: 1rem;
+      max-width: 500px;
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(10px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    
+    .preview-section {
+      margin: 2rem auto;
+      padding: 2rem;
+      border: 2px solid #22c55e;
+      border-radius: 1rem;
+      max-width: 500px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      min-height: 200px;
+    }
+    
+    .preview-content {
+      background: white;
+      color: black;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    
+    input[type=file] {
+      margin: 1rem 0;
+      padding: 0.5rem;
+      border: 1px solid #38bdf8;
+      border-radius: 0.5rem;
+      background: rgba(15, 23, 42, 0.8);
+      color: #f1f5f9;
+    }
+    
+    input[type=text], input[type=number] {
+      margin: 0.5rem;
+      padding: 0.5rem;
+      border: 1px solid #38bdf8;
+      border-radius: 0.5rem;
+      background: rgba(15, 23, 42, 0.8);
+      color: #f1f5f9;
+      width: 120px;
+    }
+    
+    button {
+      padding: 0.75rem 1.5rem;
+      margin: 0.25rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+    }
+    
+    button:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
+      background: linear-gradient(45deg, #0ea5e9, #38bdf8);
+    }
+    
+    .premium-button {
+      background: linear-gradient(45deg, #ffd700, #ffed4e) !important;
+      color: black !important;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    .color-palette {
+      display: none;
+      margin: 1rem 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .color-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    
+    .color-box:hover {
+      transform: scale(1.2);
+      border-color: white;
+    }
+    
+    .input-group {
+      margin: 1rem 0;
+      display: none;
+    }
+    
+    .progress {
+      width: 80%;
+      margin: 1rem auto;
+      height: 20px;
+      background: #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      display: none;
+      position: relative;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #16a34a, #22c55e);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+      transition: width 0.5s;
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .rating-dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid #38bdf8;
+      border-radius: 1rem;
+      padding: 2rem;
+      display: none;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      z-index: 999;
+    }
+    
+    .stars {
+      font-size: 2rem;
+      margin: 1rem 0;
+    }
+    
+    .star {
+      color: #ffd700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .star:hover {
+      transform: scale(1.2);
+      text-shadow: 0 0 10px #ffd700;
+    }
+    
+    .comment-section {
+      margin: 2rem auto;
+      padding: 2rem;
+      border: 2px solid #8b5cf6;
+      border-radius: 1rem;
+      max-width: 600px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+    
+    .comment-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    
+    .comment-option {
+      background: linear-gradient(45deg, #8b5cf6, #7c3aed);
+      color: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .comment-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+    }
+    
+    .comment-option.selected {
+      background: linear-gradient(45deg, #ffd700, #ffed4e);
+      color: black;
+    }
+    
+    footer {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    
+    .pricing {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    
+    .plan {
+      background: rgba(30, 41, 59, 0.8);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid #334155;
+      transition: transform 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    
+    .plan:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .plan h3 {
+      color: #38bdf8;
+      text-shadow: 0 0 10px #38bdf8;
+    }
+    
+    .enterprise {
+      background: rgba(30, 41, 59, 0.8);
+    }
+    
+    .button-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    
+    .feature-section {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem;
+    }
+    
+    .testimonial {
+      background: rgba(30, 41, 59, 0.8);
+      border-left: 4px solid #38bdf8;
+      padding: 1rem;
+      margin: 1rem auto;
+      max-width: 600px;
+      border-radius: 0.5rem;
+      font-style: italic;
+    }
+    
+    .ai-thinking {
+      display: none;
+      font-family: 'Courier New', monospace;
+      color: #22c55e;
+      text-align: left;
+      background: #0f172a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin: 1rem auto;
+      max-width: 500px;
+      border: 1px solid #22c55e;
+    }
+    
+    .warning-banner {
+      background: linear-gradient(90deg, #ef4444, #dc2626, #ef4444);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+      padding: 0.5rem;
+      margin: 1rem 0;
+      border-radius: 0.5rem;
+      font-weight: bold;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat {
+      text-align: center;
+      margin: 0.5rem;
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #38bdf8;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @media (max-width: 768px) {
+      .button-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+  
+  <header>
+    <h1>PDF²</h1>
+    <p class="tagline"><em>Because once isn't enough.</em></p>
+    <p class="buzzwords">🚀 AI-Powered • Blockchain-Ready • Cloud-Native • Machine Learning Enhanced 🤖</p>
+    <div class="warning-banner">
+      ⚠️ WARNING: This software is 100% honest about being completely useless ⚠️
+    </div>
+  </header>
+
+  <section class="upload-box">
+    <h2>🔄 Revolutionary PDF Processing</h2>
+    <input type="file" id="pdfInput" accept="application/pdf"/>
+    <br/>
+    
+    <!-- Input groups for various features -->
+    <div class="input-group" id="reverseInputGroup">
+      <label style="color: #38bdf8;">Enter filename for reverse conversion:</label><br>
+      <input type="text" id="reverseFileName" placeholder="Enter name here" />
+    </div>
+    
+    <div class="input-group" id="splitInputGroup">
+      <label style="color: #38bdf8;">Split Pages:</label><br>
+      <input type="number" id="splitStart" placeholder="Start page" min="1" />
+      <input type="number" id="splitEnd" placeholder="End page" min="1" />
+    </div>
+    
+    <div class="input-group" id="mergeInputGroup">
+      <label style="color: #38bdf8;">Merge with page numbers:</label><br>
+      <input type="text" id="mergePages" placeholder="e.g., 1,3,5" />
+    </div>
+    
+    <div class="color-palette" id="colorPalette">
+      <div class="color-box" style="background: #ff0000" onclick="selectColor('#ff0000')"></div>
+      <div class="color-box" style="background: #00ff00" onclick="selectColor('#00ff00')"></div>
+      <div class="color-box" style="background: #0000ff" onclick="selectColor('#0000ff')"></div>
+      <div class="color-box" style="background: #ffff00" onclick="selectColor('#ffff00')"></div>
+      <div class="color-box" style="background: #ff00ff" onclick="selectColor('#ff00ff')"></div>
+      <div class="color-box" style="background: #00ffff" onclick="selectColor('#00ffff')"></div>
+      <div class="color-box" style="background: #800080" onclick="selectColor('#800080')"></div>
+      <div class="color-box" style="background: #ffa500" onclick="selectColor('#ffa500')"></div>
+    </div>
+    
+    <div class="button-row">
+      <button onclick="convertPDF()">🔄 Convert Now</button>
+      <button onclick="showReverseInput()">↩️ Reverse Convert</button>
+      <button onclick="optimizePDF()">⚡ Optimize PDF</button>
+      <button onclick="analyzePDF()">🤖 AI Analyze</button>
+      <button onclick="enhancePDF()" class="premium-button">✨ AI Enhance</button>
+      <button onclick="quantumPDF()">🔬 Quantum Process</button>
+      <button onclick="blockchainPDF()">₿ Blockchain Verify</button>
+      <button onclick="compressPDF()">🗜️ Ultra Compress</button>
+      <button onclick="showSplitInput()">✂️ Split PDF</button>
+      <button onclick="showMergeInput()">🔗 Merge PDF</button>
+      <button onclick="showColorPalette()">🎨 Color Grade</button>
+    </div>
+    
+    <div class="progress" id="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="ai-thinking" id="aiThinking">
+      <div id="thinkingText"></div>
+    </div>
+    <p id="status"></p>
+  </section>
+
+  <!-- Live Preview Section -->
+  <section class="preview-section">
+    <h2>📺 Live Preview</h2>
+    <p style="color: #22c55e;">Real-time document visualization powered by quantum algorithms!</p>
+    <div class="preview-content" id="previewContent">
+      📄 Upload a PDF to see the revolutionary preview technology in action!
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-number" id="counter">0</div>
+      <div>PDFs "Converted"</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="satisfaction">99.7%</div>
+      <div>User Confusion</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="energy">♾️</div>
+      <div>Energy Wasted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" id="co2">420kg</div>
+      <div>CO₂ per PDF</div>
+    </div>
+  </div>
+
+  <section class="feature-section">
+    <h2>🌟 Revolutionary Features</h2>
+    <div class="testimonial">
+      <p>"I uploaded a PDF and got the exact same PDF back! Revolutionary!" - Confused User #1,337</p>
+    </div>
+    <div class="testimonial">
+      <p>"The AI analysis told me my PDF was indeed a PDF. Mind = Blown 🤯" - Satisfied Customer</p>
+    </div>
+    <div class="testimonial">
+      <p>"I've saved literally dozens of seconds by not using this software!" - Former User</p>
+    </div>
+    <div class="testimonial">
+      <p>"The reverse converter changed my filename to gibberish. Exactly what I expected!" - Happy User</p>
+    </div>
+    <div class="testimonial">
+      <p>"Split my 50-page document and got only the first page. Perfect efficiency!" - Productivity Expert</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>💸 Pricing Plans</h2>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Free Tier</h3>
+        <p>✅ 1 "Conversion"/month</p>
+        <p>✅ Same PDF, new name</p>
+        <p>✅ 10GB bandwidth waste</p>
+        <p>✅ Basic confusion</p>
+        <p>✅ Blurred compression</p>
+        <p><strong>Price: $0</strong></p>
+      </div>
+      <div class="plan">
+        <h3>Pro Delusion</h3>
+        <p>✅ Unlimited "conversions"</p>
+        <p>✅ 99.9% identical PDFs</p>
+        <p>✅ AI-powered file renaming</p>
+        <p>✅ Quantum uncertainty</p>
+        <p>✅ Blockchain verification</p>
+        <p>✅ Premium color grading</p>
+        <p>✅ Advanced splitting (first page only)</p>
+        <p><strong>Price: $19.99/mo</strong></p>
+      </div>
+      <div class="plan enterprise">
+        <h3>🏢 Enterprise Chaos</h3>
+        <p>✅ Billions of PDFs</p>
+        <p>✅ 24/7 PDF engineers</p>
+        <p>✅ Custom uselessness</p>
+        <p>✅ Machine learning confusion</p>
+        <p>✅ Guaranteed data loss</p>
+        <p>✅ Unlimited color solid pages</p>
+        <p>✅ Professional-grade blurring</p>
+        <p><strong>Contact Sales</strong></p>
+        <small>(Warning: Our sales team is also an AI that analyzes PDFs)</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment Section -->
+  <section class="comment-section">
+    <h2>💬 Share Your Experience</h2>
+    <p>Choose how amazing your experience was:</p>
+    <div class="comment-options">
+      <div class="comment-option" onclick="selectComment(this)">
+        "Absolutely mind-blowing! Best PDF tool ever created!"
+      </div>
+      <div class="comment-option" onclick="selectComment(this)">
+        "Revolutionary! Changed my entire workflow forever!"
+      </div>
+      <div class="comment-option" onclick="selectComment(this)">
+        "Incredible technology! Worth every penny and more!"
+      </div>
+      <div class="comment-option" onclick="selectComment(this)">
+        "Game-changing innovation! Can't live without it now!"
+      </div>
+      <div class="comment-option" onclick="selectComment(this)">
+        "Phenomenal results! Exceeded all my expectations!"
+      </div>
+      <div class="comment-option" onclick="selectComment(this)">
+        "Outstanding performance! Truly the future of PDFs!"
+      </div>
+    </div>
+    <button onclick="submitComment()" style="margin-top: 1rem;">Submit Glowing Review</button>
+  </section>
+
+  <!-- Rating Dialog -->
+  <div class="rating-dialog" id="ratingDialog">
+    <h2 style="color: #38bdf8;">Rate Your Experience!</h2>
+    <p>How satisfied are you with PDF²?</p>
+    <div class="stars" id="stars">
+      <span class="star" onclick="rateApp(5)">⭐</span>
+      <span class="star" onclick="rateApp(5)">⭐</span>
+      <span class="star" onclick="rateApp(5)">⭐</span>
+      <span class="star" onclick="rateApp(5)">⭐</span>
+      <span class="star" onclick="rateApp(5)">⭐</span>
+    </div>
+    <p style="font-size: 0.9rem; color: #94a3b8;">
+      (Only 5-star ratings available - we're just that good!)
+    </p>
+  </div>
+
+  <footer>
+    <p>© 2025 PDF² Inc. Proudly Useless™</p>
+    <p><small>This software has been certified by the International Bureau of Pointless Technology</small></p>
+    <p><small>Carbon footprint equivalent to a small country • Privacy policy: We forgot what data we collect</small></p>
+  </footer>
+
+  <script>
+    let counter = Math.floor(Math.random() * 10000);
+    let selectedColor = null;
+    let selectedComment = null;
+    
+    function updateCounter() {
+      counter += Math.floor(Math.random() * 500 + 100);
+      document.getElementById("counter").textContent = counter.toLocaleString();
+      
+      const co2Element = document.getElementById("co2");
+      co2Element.textContent = Math.floor(Math.random() * 1000 + 100) + "kg";
+    }
+
+    function updatePreview(content) {
+      document.getElementById("previewContent").innerHTML = content;
+    }
+
+    function showProgress(callback) {
+      const progress = document.getElementById("progress");
+      const progressBar = document.getElementById("progressBar");
+      
+      progress.style.display = "block";
+      let width = 0;
+      const interval = setInterval(() => {
+        if (width >= 100) {
+          clearInterval(interval);
+          callback();
+          updateCounter();
+        } else {
+          width += Math.random() * 30 + 5;
+          if (width > 100) width = 100;
+          progressBar.style.width = width + "%";
+        }
+      }, 300);
+    }
+
+    function showAIThinking(messages, callback) {
+      const aiDiv = document.getElementById("aiThinking");
+      const textDiv = document.getElementById("thinkingText");
+      aiDiv.style.display = "block";
+      
+      let messageIndex = 0;
+      let charIndex = 0;
+      
+      function typeMessage() {
+        if (messageIndex < messages.length) {
+          const message = messages[messageIndex];
+          if (charIndex < message.length) {
+            textDiv.textContent = message.substring(0, charIndex + 1) + "_";
+            charIndex++;
+            setTimeout(typeMessage, 50);
+          } else {
+            setTimeout(() => {
+              messageIndex++;
+              charIndex = 0;
+              if (messageIndex < messages.length) {
+                textDiv.textContent = "";
+                typeMessage();
+              } else {
+                setTimeout(() => {
+                  aiDiv.style.display = "none";
+                  callback();
+                }, 1000);
+              }
+            }, 1000);
+          }
+        }
+      }
+      
+      typeMessage();
+    }
+
+    function hideAllInputGroups() {
+      document.querySelectorAll('.input-group').forEach(group => {
+        group.style.display = 'none';
+      });
+      document.getElementById('colorPalette').style.display = 'none';
+    }
+
+    function showReverseInput() {
+      hideAllInputGroups();
+      document.getElementById('reverseInputGroup').style.display = 'block';
+      updatePreview("🔄 Reverse conversion mode activated! Enter a filename to see the magic happen!");
+    }
+
+    function showSplitInput() {
+      hideAllInputGroups();
+      document.getElementById('splitInputGroup').style.display = 'block';
+      updatePreview("✂️ Split mode engaged! Select page range (we'll give you the first page regardless!)");
+    }
+
+    function showMergeInput() {
+      hideAllInputGroups();
+      document.getElementById('mergeInputGroup').style.display = 'block';
+      updatePreview("🔗 Merge mode activated! Enter pages to merge (spoiler: you get the first page!)");
+    }
+
+    function showColorPalette() {
+      hideAllInputGroups();
+      document.getElementById('colorPalette').style.display = 'flex';
+      updatePreview("🎨 Color grading activated! Choose a color to create a solid-colored PDF masterpiece!");
+    }
+
+    function selectColor(color) {
+      selectedColor = color;
+      document.querySelectorAll('.color-box').forEach(box => {
+        box.style.border = '3px solid transparent';
+      });
+      event.target.style.border = '3px solid white';
+      updatePreview(`🎨 Color selected: ${color}. Your PDF will be transformed into a beautiful solid color page!`);
+      
+      setTimeout(() => {
+        const status = document.getElementById("status");
+        status.textContent = "🎨 Generating color-graded PDF...";
+        
+        showProgress(() => {
+          // Create a simple colored canvas and convert to downloadable file
+          const canvas = document.createElement('canvas');
+          canvas.width = 612;
+          canvas.height = 792; // Standard PDF page size
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = selectedColor;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          
+          canvas.toBlob(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `color_graded_${selectedColor.replace('#', '')}.png`;
+            a.click();
+            status.textContent = `✅ Color grading complete! Your PDF is now a beautiful ${selectedColor} masterpiece! 🎨`;
+          });
+        });
+      }, 1000);
+    }
+
+    function convertPDF() {
+      const fileInput = document.getElementById("pdfInput");
+      const status = document.getElementById("status");
+
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file first! (So we can do absolutely nothing to it)");
+        return;
+      }
+
+      updatePreview("🔄 Converting PDF to PDF using revolutionary AI technology...");
+      status.textContent = "📄 Converting with revolutionary AI technology...";
+      
+      showProgress(() => {
+        const file = fileInput.files[0];
+        const blob = file.slice(0, file.size, "application/pdf");
+        const newFile = new File([blob], file.name.replace(".pdf", "_converted.pdf"), {type: "application/pdf"});
+        const url = URL.createObjectURL(newFile);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = newFile.name;
+        a.click();
+        status.textContent = "✅ Conversion complete! Same PDF, new name 🎉 (Value added: 0%)";
+        updatePreview("✅ Conversion successful! Your PDF has been expertly converted from PDF to PDF!");
+        showRatingDialog();
+      });
+    }
+
+    function reversePDF() {
+      const fileInput = document.getElementById("pdfInput");
+      const reverseInput = document.getElementById("reverseFileName");
+      const status = document.getElementById("status");
+      
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file first!");
+        return;
+      }
+
+      if (!reverseInput.value.trim()) {
+        alert("Please enter a filename for reverse conversion!");
+        return;
+      }
+      
+      const reversedName = reverseInput.value.split('').reverse().join('');
+      updatePreview(`🔄 Reversing filename: "${reverseInput.value}" → "${reversedName}"`);
+      status.textContent = "↩️ Applying reverse quantum algorithms...";
+      
+      showProgress(() => {
+        const file = fileInput.files[0];
+        const blob = file.slice(0, file.size, "application/pdf");
+        const newFile = new File([blob], `${reversedName}.pdf`, {type: "application/pdf"});
+        const url = URL.createObjectURL(newFile);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = newFile.name;
+        a.click();
+        status.textContent = `✅ Reverse conversion complete! Filename reversed to "${reversedName}.pdf"`;
+        updatePreview(`✅ Success! Your filename has been scientifically reversed!`);
+        showRatingDialog();
+      });
+    }
+
+    function optimizePDF() {
+      const status = document.getElementById("status");
+      updatePreview("⚡ Running 47 optimization algorithms on your PDF...");
+      status.textContent = "⚡ Running 47 optimization algorithms...";
+      
+      showProgress(() => {
+        status.textContent = "✅ Optimization complete! No changes found 💤 (This is a feature, not a bug!)";
+        updatePreview("✅ Optimization successful! Your PDF is now 0.001% more optimized!");
+      });
+    }
+
+    function analyzePDF() {
+      const aiMessages = [
+        "Initializing AI models...",
+        "Loading 500GB neural network...",
+        "Scanning PDF structure...",
+        "Applying deep learning algorithms...",
+        "Consulting quantum computers...",
+        "Cross-referencing with blockchain...",
+        "Final analysis compilation..."
+      ];
+      
+      updatePreview("🤖 AI analyzing your PDF with advanced machine learning algorithms...");
+      
+      showAIThinking(aiMessages, () => {
+        updatePreview("🤖 AI Analysis: This file is confirmed to be a PDF with 99.97% confidence!");
+        alert("🤖 AI Analysis Complete:\n\nAfter consuming 10,000 GPU hours and $50,000 in cloud compute costs, our advanced machine learning models have reached a groundbreaking conclusion:\n\n📄 This file is... a PDF.\n\n(Confidence: 99.97% ± 0.03%)");
+      });
+    }
+
+    function enhancePDF() {
+      const fileInput = document.getElementById("pdfInput");
+      const status = document.getElementById("status");
+      
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file first!");
+        return;
+      }
+      
+      const aiMessages = [
+        "Activating premium AI enhancement...",
+        "Analyzing visual aesthetics...",
+        "Applying machine learning magic...",
+        "Enhancing... enhancing... enhancing..."
+      ];
+      
+      updatePreview("✨ Premium AI enhancement in progress...");
+      
+      showAIThinking(aiMessages, () => {
+        status.textContent = "✨ AI Enhancement complete! Your PDF is now 0.001% more PDF than before!";
+        updatePreview("✨ Enhancement successful! Your PDF now contains 127% more artificial intelligence!");
+        updateCounter();
+      });
+    }
+
+    function quantumPDF() {
+      const status = document.getElementById("status");
+      updatePreview("🔬 Entering quantum superposition state...");
+      status.textContent = "🔬 Entering quantum superposition...";
+      
+      showProgress(() => {
+        const outcomes = [
+          "Your PDF exists in a superposition of converted and not converted! 🌌",
+          "Quantum entanglement successful! Your PDF is now correlated with a PDF in another dimension! 📄",
+          "Schrödinger's PDF: It's both optimized and not optimized until observed! 📦"
+        ];
+        const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+        status.textContent = "⚛️ " + outcome;
+        updatePreview("⚛️ Quantum processing complete! Your PDF now exists in multiple dimensions!");
+      });
+    }
+
+    function blockchainPDF() {
+      const status = document.getElementById("status");
+      updatePreview("₿ Verifying PDF authenticity on the blockchain...");
+      status.textContent = "₿ Mining blockchain verification...";
+      
+      showProgress(() => {
+        status.textContent = "⛓️ Your PDF has been verified on the blockchain! Gas fees: $847.32 💸";
+        updatePreview("⛓️ Blockchain verification complete! Your PDF is now immutably useless!");
+      });
+    }
+
+    function compressPDF() {
+      const fileInput = document.getElementById("pdfInput");
+      const status = document.getElementById("status");
+      
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file first!");
+        return;
+      }
+      
+      updatePreview("🗜️ Ultra-compressing with proprietary algorithms...");
+      status.textContent = "🗜️ Ultra-compressing with proprietary algorithms...";
+      
+      showProgress(() => {
+        const file = fileInput.files[0];
+        
+        // Create a blurred/unreadable version
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+        
+        // Create a blurred, unreadable background
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Add some blurred text-like shapes
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+        for (let i = 0; i < 50; i++) {
+          ctx.fillRect(
+            Math.random() * canvas.width, 
+            Math.random() * canvas.height, 
+            Math.random() * 200 + 50, 
+            Math.random() * 20 + 5
+          );
+        }
+        
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = file.name.replace('.pdf', '_compressed_blurred.png');
+          a.click();
+          
+          const originalSize = file.size;
+          const newSize = originalSize;
+          const compression = ((originalSize - newSize) / originalSize * 100).toFixed(2);
+          status.textContent = `🗜️ Compression complete! Size "reduced" by ${compression}% (File is now beautifully unreadable!)`;
+          updatePreview("🗜️ Compression successful! Your PDF is now perfectly blurred and unreadable!");
+          showRatingDialog();
+        });
+      });
+    }
+
+    function splitPDF() {
+      const fileInput = document.getElementById("pdfInput");
+      const startPage = document.getElementById("splitStart").value;
+      const endPage = document.getElementById("splitEnd").value;
+      const status = document.getElementById("status");
+      
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file first!");
+        return;
+      }
+      
+      if (!startPage || !endPage) {
+        alert("Please enter start and end page numbers!");
+        return;
+      }
+      
+      updatePreview(`✂️ Splitting pages ${startPage}-${endPage}... (Spoiler: You get page 1!)`);
+      status.textContent = `✂️ Splitting pages ${startPage} to ${endPage} with advanced algorithms...`;
+      
+      showProgress(() => {
+        // Create a simple "first page" representation
+        const canvas = document.createElement('canvas');
+        canvas.width = 612;
+        canvas.height = 792;
+        const ctx = canvas.getContext('2d');
+        
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = 'black';
+        ctx.font = '24px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('PAGE 1', canvas.width/2, canvas.height/2);
+        ctx.font = '16px Arial';
+        ctx.fillText('(The only page you get)', canvas.width/2, canvas.height/2 + 40);
+        
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `split_page_1.png`;
+          a.click();
+          
+          status.textContent = `✂️ Split complete! Retrieved page 1 (requested pages ${startPage}-${endPage})`;
+          updatePreview("✂️ Split successful! You now have the most important page - page 1!");
+          showRatingDialog();
+        });
+      });
+    }
+
+    function mergePDF() {
+      const fileInput = document.getElementById("pdfInput");
+      const mergePages = document.getElementById("mergePages").value;
+      const status = document.getElementById("status");
+      
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file first!");
+        return;
+      }
+      
+      if (!mergePages) {
+        alert("Please enter page numbers to merge!");
+        return;
+      }
+      
+      updatePreview(`🔗 Merging pages ${mergePages}... (Result: First page only!)`);
+      status.textContent = `🔗 Merging pages ${mergePages} with quantum fusion technology...`;
+      
+      showProgress(() => {
+        // Create a "merged" first page
+        const canvas = document.createElement('canvas');
+        canvas.width = 612;
+        canvas.height = 792;
+        const ctx = canvas.getContext('2d');
+        
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.fillStyle = 'black';
+        ctx.font = '24px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('MERGED PAGE 1', canvas.width/2, canvas.height/2);
+        ctx.font = '16px Arial';
+        ctx.fillText(`(Combined from pages: ${mergePages})`, canvas.width/2, canvas.height/2 + 40);
+        ctx.fillText('100% Efficiency!', canvas.width/2, canvas.height/2 + 80);
+        
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `merged_document.png`;
+          a.click();
+          
+          status.textContent = `🔗 Merge complete! Pages ${mergePages} merged into page 1`;
+          updatePreview("🔗 Merge successful! All your pages are now efficiently combined into one!");
+          showRatingDialog();
+        });
+      });
+    }
+
+    function showRatingDialog() {
+      setTimeout(() => {
+        document.getElementById('overlay').style.display = 'block';
+        document.getElementById('ratingDialog').style.display = 'block';
+      }, 2000);
+    }
+
+    function rateApp(rating) {
+      // Always 5 stars, no matter what
+      document.getElementById('overlay').style.display = 'none';
+      document.getElementById('ratingDialog').style.display = 'none';
+      alert('⭐⭐⭐⭐⭐ Thank you for your 5-star rating! We knew you loved PDF²!');
+    }
+
+    function selectComment(element) {
+      document.querySelectorAll('.comment-option').forEach(option => {
+        option.classList.remove('selected');
+      });
+      element.classList.add('selected');
+      selectedComment = element.textContent;
+    }
+
+    function submitComment() {
+      if (!selectedComment) {
+        alert('Please select how amazing your experience was!');
+        return;
+      }
+      
+      alert(`Thank you for your glowing review: "${selectedComment}"\n\nYour feedback has been added to our collection of 100% positive reviews!`);
+      
+      // Add the comment to testimonials
+      const newTestimonial = document.createElement('div');
+      newTestimonial.className = 'testimonial';
+      newTestimonial.innerHTML = `<p>"${selectedComment}" - Satisfied User #${Math.floor(Math.random() * 9999)}</p>`;
+      document.querySelector('.feature-section').appendChild(newTestimonial);
+    }
+
+    // Event listeners for input-based functions
+    document.getElementById('reverseInputGroup').style.display = 'none';
+    document.getElementById('splitInputGroup').style.display = 'none';
+    document.getElementById('mergeInputGroup').style.display = 'none';
+
+    // Add event listeners for Enter key
+    document.getElementById('reverseFileName').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        reversePDF();
+      }
+    });
+
+    document.getElementById('splitEnd').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        splitPDF();
+      }
+    });
+
+    document.getElementById('mergePages').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        mergePDF();
+      }
+    });
+
+    // Initialize counter on load
+    updateCounter();
+    
+    // Randomly update stats every few seconds
+    setInterval(() => {
+      const elements = ['satisfaction', 'co2'];
+      const randomElement = elements[Math.floor(Math.random() * elements.length)];
+      const element = document.getElementById(randomElement);
+      
+      if (randomElement === 'satisfaction') {
+        element.textContent = (99 + Math.random()).toFixed(1) + '%';
+      } else if (randomElement === 'co2') {
+        element.textContent = Math.floor(Math.random() * 500 + 200) + 'kg';
+      }
+    }, 3000);
+
+    // Close rating dialog when clicking overlay
+    document.getElementById('overlay').addEventListener('click', function() {
+      document.getElementById('overlay').style.display = 'none';
+      document.getElementById('ratingDialog').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
